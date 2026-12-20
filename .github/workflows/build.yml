@@ -1,0 +1,22 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: CFLAGS="-O2 -Werror" make
+
+      - name: Run the guest
+        run: |
+          # Hosted runners have KVM, but /dev/kvm is only open to root.
+          sudo chmod 666 /dev/kvm
+          printf 'hello, kvm\n' | ./minikvm guest/hello.bin | tee out.txt
+          grep -q 'HELLO, KVM' out.txt

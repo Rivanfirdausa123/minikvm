@@ -1,5 +1,7 @@
 # minikvm
 
+[![build](https://github.com/Rivanfirdausa123/minikvm/actions/workflows/build.yml/badge.svg)](https://github.com/Rivanfirdausa123/minikvm/actions/workflows/build.yml)
+
 A virtual machine monitor in about 250 lines of C, talking to `/dev/kvm`
 directly. No QEMU, no libraries, just the ioctls.
 
