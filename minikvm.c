@@ -118,6 +118,8 @@ static void vm_load(struct vm *vm, const char *path)
 		die("%s: read error", path);
 	if (!feof(f))
 		die("%s: does not fit in guest memory", path);
+	if (len == 0)
+		die("%s: file is empty", path);
 	fclose(f);
 
 	if (verbose)
