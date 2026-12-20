@@ -1,0 +1,3 @@
+/minikvm
+/guest/*.o
+/guest/*.bin
